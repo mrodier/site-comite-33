@@ -18,6 +18,7 @@ MENU = [
     ("formations", "Formations", [("joueurs.html", "Joueur"), ("formations.html#arbitres", "Arbitres"), ("formations.html#otm", "Officiels de table"), ("formations.html#entraineurs", "Entraîneurs"), ("dirigeants.html", "Dirigeant")]),
     ("agenda", "Agenda", []),
     ("galerie", "Galerie photos", []),
+    ("boutique", "Boutique", []),
     ("documents", "Ressources documentaires", []),
 ]
 SECTION_OF = {"dirigeants": "formations", "mini-basket": "competitions", "5x5": "competitions", "3x3": "competitions", "vivre-ensemble": "competitions", "joueurs": "formations", "licences": "clubs"}
@@ -723,6 +724,49 @@ def galerie_body():
   </div>
 </section>"""
 
+# ---------------------------------------------------------------- Boutique du comité
+# Produits issus de la charte graphique (page « Textile : mises en situation »).
+# Prix et modalités de retrait : à compléter par le comité avant la mise en ligne.
+from urllib.parse import quote as _q
+BOUTIQUE = [
+    ("tee-shirt", "Tee-shirt blanc", "Logo horizontal côté cœur, en quadri. Coton, coupe unisexe.", "Sérigraphie", ["Enfant 6-8 ans", "Enfant 10-12 ans", "Enfant 14 ans", "XS", "S", "M", "L", "XL", "XXL"]),
+    ("sweat", "Sweat marine", "Logo vertical en négatif sur la poitrine. Molleton chaud pour les bords de terrain.", "Sérigraphie", ["Enfant 10-12 ans", "Enfant 14 ans", "XS", "S", "M", "L", "XL", "XXL"]),
+    ("maillot", "Maillot de sélection", "Réplique du maillot des sélections départementales : emblème et « GIRONDE », fond bordeaux, filets sable. Numéro au choix.", "Sublimation", ["Enfant 10-12 ans", "Enfant 14 ans", "S", "M", "L", "XL", "XXL"]),
+    ("casquette", "Casquette", "Casquette marine, emblème brodé en négatif sur la face.", "Broderie", ["Taille unique réglable"]),
+]
+
+def boutique_body():
+    cards = ""
+    for slug, nom, desc, tech, tailles in BOUTIQUE:
+        sujet = _q(f"Commande boutique : {nom}")
+        corps = _q(f"Bonjour,\n\nJe souhaite commander :\n- Produit : {nom}\n- Taille : \n- Quantité : \n" + ("- Numéro (maillot) : \n" if slug == "maillot" else "") + "\nNom et prénom : \nClub (le cas échéant) : \nTéléphone : \n\nMerci.")
+        cards += f"""<article class="prod">
+      <div class="prod-img"><img src="assets/boutique/{slug}.png" alt="{nom} aux couleurs du Comité de basket de la Gironde" width="560" height="580" loading="lazy"></div>
+      <div class="prod-body">
+        <p class="prod-tech">{tech}</p>
+        <h2>{nom}</h2>
+        <p>{desc}</p>
+        <p class="prod-price"><span class="todo">[À COMPLÉTER : prix]</span></p>
+        <p class="prod-sizes"><b>Tailles :</b> {" · ".join(tailles)}</p>
+        <a class="btn-dark" href="mailto:secretariat@basket33.fr?subject={sujet}&amp;body={corps}">Commander par e-mail</a>
+      </div>
+    </article>"""
+    return f"""<section class="section">
+  <div class="wrap">
+    <div class="shop-grid">{cards}</div>
+    <div class="shop-how">
+      <h2>Comment commander ?</h2>
+      <ol class="steps">
+        <li><b>Choisissez</b> vos articles, tailles et quantités.</li>
+        <li><b>Envoyez votre commande</b> avec le bouton « Commander par e-mail » ou directement à <a href="mailto:secretariat@basket33.fr">secretariat@basket33.fr</a>, en précisant votre nom, votre club et votre téléphone.</li>
+        <li><b>Le comité confirme</b> la disponibilité, le montant et le mode de règlement. <span class="todo">[À COMPLÉTER : modes de règlement acceptés]</span></li>
+        <li><b>Récupérez votre commande</b> <span class="todo">[À COMPLÉTER : retrait au comité, 4 allée Annie Fratellini à Villenave-d'Ornon, ou remise lors des événements]</span>.</li>
+      </ol>
+      <p class="muted">Clubs : pour une commande groupée (bénévoles, arbitres, équipes), écrivez au comité pour un devis.</p>
+    </div>
+  </div>
+</section>"""
+
 MENTIONS = (pathlib.Path(__file__).resolve().parent / "mentions-legales.inc.html").read_text(encoding="utf-8")
 ml_body = f'<section class="section"><div class="wrap prose">{MENTIONS}</div></section>'
 
@@ -743,6 +787,7 @@ PAGES = [
     ("documents", "Ressources documentaires", "Tous les documents présents sur le site du comité de basket de la Gironde : règlements, tarifs, calendrier, notes, modes opératoires, formulaires.", "Ressources documentaires", "Ressources<br>documentaires", "Tous les documents présents sur le site, réunis au même endroit. Cherchez par mot-clé ou par catégorie.", docs_body),
     ("agenda", "Agenda", "Agenda du basket en Gironde : détections, 3x3 départemental, finales des Coupes 33 et calendrier général 2026-2027.", "Agenda", "Agenda", "Les prochains rendez-vous du comité et le calendrier général de la saison.", agenda_body()),
     ("galerie", "Galerie photos", "Galerie photos du Comité de basket de la Gironde : détections, 3x3, mini-basket, Coupes 33.", "Galerie photos", "Galerie photos", "Les temps forts de la saison en images.", galerie_body()),
+    ("boutique", "Boutique", "La boutique du Comité de basket de la Gironde : tee-shirt, sweat, maillot de sélection et casquette aux couleurs du comité.", "Boutique", "Boutique", "Les couleurs du basket girondin : tee-shirt, sweat, maillot de sélection et casquette.", boutique_body()),
     ("assistant", "Une question ?", "Posez votre question sur le basket en Gironde : l'assistant cherche la réponse dans les pages et documents officiels du comité.", "Assistant", "Une question ?", "Licence, tarifs, règlements, calendrier, 3x3, formations : l'assistant cherche dans les pages et documents officiels, et donne toujours la source.", asst_body),
 ]
 

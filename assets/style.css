@@ -407,3 +407,17 @@ main { overflow-x: clip; }
 }
 /* Les sous-menus s'ouvrent sous la rubrique choisie ; s'ils dépassent à droite, app.js les aligne sur le bord droit de la rubrique */
 @media (min-width: 641px) { .menu { overflow-x: clip; } .sub.to-right { left: auto; right: 0; } }
+
+/* ---------- Boutique ---------- */
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 22px; }
+.prod { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.prod-img { background: #F4F5F9; }
+.prod-img img { display: block; width: 100%; height: auto; aspect-ratio: 560 / 580; object-fit: contain; }
+.prod-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 22px; flex: 1; }
+.prod-body h2 { margin: 0; font-size: 1.6rem; }
+.prod-body p { margin: 0; }
+.prod-tech { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bordeaux); }
+.prod-sizes { font-size: .9rem; color: var(--muted); }
+.prod-body .btn-dark { margin-top: auto; text-align: center; }
+.shop-how { margin-top: 48px; padding: 28px; background: var(--sable-soft); border-radius: var(--radius); }
+.shop-how h2 { margin-top: 0; }
