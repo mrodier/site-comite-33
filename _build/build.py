@@ -18,7 +18,6 @@ MENU = [
     ("formations", "Formations", [("joueurs.html", "Joueur"), ("formations.html#arbitres", "Arbitres"), ("formations.html#otm", "Officiels de table"), ("formations.html#entraineurs", "Entraîneurs"), ("dirigeants.html", "Dirigeant")]),
     ("agenda", "Agenda", []),
     ("galerie", "Galerie photos", []),
-    ("boutique", "Boutique", []),
     ("documents", "Ressources documentaires", []),
 ]
 SECTION_OF = {"dirigeants": "formations", "mini-basket": "competitions", "5x5": "competitions", "3x3": "competitions", "vivre-ensemble": "competitions", "joueurs": "formations", "licences": "clubs"}
@@ -152,6 +151,7 @@ FOOTER = lambda: f"""<footer class="footer">
     <div class="fcol">
       <h2>Liens utiles</h2>
       <ul>
+        <li><a href="boutique.html">Boutique officielle du comité</a></li>
         <li><a href="https://www.ffbb.com/" rel="noopener">Fédération française de basket-ball</a></li>
         <li><a href="https://nouvelleaquitainebasketball.org/" rel="noopener">Ligue Nouvelle-Aquitaine</a></li>
         <li><a href="https://www.3x3ffbb.com/" rel="noopener">3x3 FFBB</a></li>
