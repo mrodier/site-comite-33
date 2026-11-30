@@ -725,42 +725,71 @@ def galerie_body():
 </section>"""
 
 # ---------------------------------------------------------------- Boutique du comité
-# Produits issus de la charte graphique (page « Textile : mises en situation »).
-# Prix et modalités de retrait : à compléter par le comité avant la mise en ligne.
+# Produits issus du catalogue « La boutique Gironde · Collection officielle 2026-2027 ».
+# Prix, quantités minimales et délais : à définir après consultation des fournisseurs.
 from urllib.parse import quote as _q
+_C = {"Marine": "#12284C", "Sable": "#D9B57E", "Bordeaux": "#8C1D40", "Blanc": "#FFFFFF",
+      "Blanc cassé": "#F4F1EA", "Gris": "#B9BEC6", "Rose poudré": "#F5C6D8"}
 BOUTIQUE = [
-    ("tee-shirt", "Tee-shirt blanc", "Logo horizontal côté cœur, en quadri. Coton, coupe unisexe.", "Sérigraphie", ["Enfant 6-8 ans", "Enfant 10-12 ans", "Enfant 14 ans", "XS", "S", "M", "L", "XL", "XXL"]),
-    ("sweat", "Sweat marine", "Logo vertical en négatif sur la poitrine. Molleton chaud pour les bords de terrain.", "Sérigraphie", ["Enfant 10-12 ans", "Enfant 14 ans", "XS", "S", "M", "L", "XL", "XXL"]),
-    ("maillot", "Maillot de sélection", "Réplique du maillot des sélections départementales : emblème et « GIRONDE », fond bordeaux, filets sable. Numéro au choix.", "Sublimation", ["Enfant 10-12 ans", "Enfant 14 ans", "S", "M", "L", "XL", "XXL"]),
-    ("casquette", "Casquette", "Casquette marine, emblème brodé en négatif sur la face.", "Broderie", ["Taille unique réglable"]),
+    # slug, univers, nom, description, coloris [(couleur, libellé)], marquage, matière, tailles
+    ("survetement", "Entraînement & déplacements", "Ensemble survêtement", "La tenue de déplacement du Comité : veste zippée et pantalon fuselé, liserés le long des manches et des jambes.",
+     [("Marine", "Marine, liserés sable"), ("Sable", "Sable, liserés marine")], "Emblème brodé côté cœur · « GIRONDE » brodé ton sur ton au dos", "Maille polyester recyclé, chevilles zippées", "XS → 3XL · enfant 8 → 14 ans"),
+    ("softshell", "Tenue officielle", "Veste softshell", "Coupe-vent déperlant à col montant, pour les élus, les techniciens et les officiels en bord de terrain.",
+     [("Marine", "Marine"), ("Sable", "Sable")], "Emblème brodé côté cœur · logo horizontal ton sur ton au dos", "Softshell 3 couches, doublure micropolaire", "XS → 3XL · coupe femme"),
+    ("chemise", "Protocole & réceptions", "Chemise", "La pièce habillée de la collection : assemblées générales, réceptions, remises de récompenses.",
+     [("Blanc", "Blanc, emblème marine"), ("Marine", "Marine, emblème clair")], "Petit emblème brodé sur la poitrine (4 cm)", "Coton oxford, col boutonné", "S → 3XL · coupe homme et femme"),
+    ("polos", "Bénévoles & officiels", "Polos", "Les quatre couleurs de la charte, avec un liseré contrasté au col et aux manches : sable sur le marine et le bordeaux, marine sur le sable et le blanc.",
+     [("Marine", "Marine"), ("Sable", "Sable"), ("Bordeaux", "Bordeaux"), ("Blanc", "Blanc")], "Emblème brodé côté cœur", "Piqué coton, 220 g/m²", "XS → 3XL · coupe femme"),
+    ("tee-shirts", "Quotidien & événements", "Tee-shirts", "Le basique de la collection, dans les quatre couleurs de la charte, pour les tournois, les stages et le quotidien des licenciés.",
+     [("Marine", "Marine"), ("Sable", "Sable"), ("Bordeaux", "Bordeaux"), ("Blanc", "Blanc")], "Emblème sérigraphié sur la poitrine · « GIRONDE BASKET-BALL » au dos", "Coton biologique, 180 g/m²", "XS → 3XL · enfant 4 → 14 ans"),
+    ("sweat-capuche", "Streetwear & supporters", "Sweat à capuche", "Épuré, dans les quatre couleurs de la charte. Deux dos au choix : « GIRONDE » sous la nuque, ou le « 33 » en grand contour.",
+     [("Marine", "Marine"), ("Sable", "Sable"), ("Bordeaux", "Bordeaux"), ("Blanc", "Blanc")], "Flocage devant : emblème côté cœur (7 cm) · Dos au choix : « GIRONDE » sous la nuque (12 cm) ou « 33 » en contour (26 cm)", "Molleton coton biologique et polyester recyclé, 300 g/m²", "XS → 3XL · enfant 8 → 14 ans"),
+    ("maillot-short", "Sélections départementales", "Ensemble maillot & short", "La tenue des sélections dans les quatre couleurs de la charte : de quoi composer un jeu domicile et un jeu extérieur, avec des panneaux latéraux contrastés.",
+     [("Marine", "Marine"), ("Sable", "Sable"), ("Bordeaux", "Bordeaux"), ("Blanc", "Blanc")], "Sublimation : emblème côté cœur, « GIRONDE », nom et numéro · feuilles de vigne ton sur ton en bas du maillot et du short", "Maille polyester recyclé respirante", "Tailles jeunes et adultes"),
+    ("chemises-arbitre", "Officiels", "Chemises d'arbitre 5X5 et 3X3", "Deux chemises pour les arbitres départementaux : le gris traditionnel pour le 5X5, le marine et sable pour le 3X3. Col en V à double liseré, panneaux latéraux contrastés.",
+     [("Gris", "5X5 · Gris, panneaux marine, liserés sable"), ("Marine", "3X3 · Marine, panneaux sable, liserés blancs")], "Emblème brodé côté cœur · Dos : « ARBITRE » et « GIRONDE · 5X5 » ou « 3X3 » sous la nuque · « 3X3 » sur la manche", "Maille technique respirante et extensible, coupe ajustée", "XS → 3XL · coupe femme"),
+    ("tee-octobre-rose", "Édition spéciale · Octobre Rose", "Tee-shirt arbitre Octobre Rose", "Porté par les arbitres pendant l'opération Octobre Rose. Un seul marquage, devant : le rose se fait doux et discret, sur un tee rose poudré ou blanc.",
+     [("Rose poudré", "Rose poudré, marquage rose"), ("Blanc", "Blanc, marquage rose")], "Flocage devant uniquement : emblème rose côté cœur, filet et ruban rose (8 cm) · dos sans marquage", "Maille technique respirante", "XS → 3XL · coupe femme · octobre uniquement"),
+    ("gourde", "Accessoires", "Gourde", "Inox double paroi, garde le froid : l'accessoire du quotidien, au bord du terrain comme au bureau.",
+     [("Marine", "Marine mat"), ("Blanc cassé", "Blanc cassé")], "Emblème imprimé · « GIRONDE » et filet", "Inox double paroi, 750 ml", "Format unique"),
+    ("sac-a-dos", "Accessoires", "Sac à dos", "Un sac épuré pour les entraînements et les déplacements : grand compartiment, poche avant, dos rembourré.",
+     [("Marine", "Marine"), ("Sable", "Sable")], "Emblème brodé sur le rabat", "Polyester recyclé déperlant, 25 L, poche ordinateur", "Format unique"),
+    ("doudoune", "Tenue officielle", "Doudoune sans manche", "Légère et matelassée, elle se porte sur le polo ou la chemise : l'allure la plus tendance de la collection.",
+     [("Marine", "Marine, liseré sable"), ("Sable", "Sable, liseré marine")], "Emblème brodé côté cœur", "Garnissage synthétique recyclé, col montant", "XS → 3XL · coupe femme"),
 ]
 
 def boutique_body():
     cards = ""
-    for slug, nom, desc, tech, tailles in BOUTIQUE:
-        sujet = _q(f"Commande boutique : {nom}")
-        corps = _q(f"Bonjour,\n\nJe souhaite commander :\n- Produit : {nom}\n- Taille : \n- Quantité : \n" + ("- Numéro (maillot) : \n" if slug == "maillot" else "") + "\nNom et prénom : \nClub (le cas échéant) : \nTéléphone : \n\nMerci.")
+    for slug, univ, nom, desc, coloris, marq, mat, tailles in BOUTIQUE:
+        sw = "".join(f'<li><span class="sw" style="background:{_C[c]}"></span>{lib}</li>' for c, lib in coloris)
+        sujet = _q(f"Précommande boutique : {nom}")
+        corps = _q(f"Bonjour,\n\nJe souhaite précommander :\n- Article : {nom}\n- Coloris : \n- Taille : \n- Quantité : \n" + ("- Nom et numéro : \n" if slug == "maillot-short" else "") + ("- Dos (GIRONDE ou 33) : \n" if slug == "sweat-capuche" else "") + "\nNom et prénom : \nClub (le cas échéant) : \nTéléphone : \n\nMerci.")
         cards += f"""<article class="prod">
-      <div class="prod-img"><img src="assets/boutique/{slug}.png" alt="{nom} aux couleurs du Comité de basket de la Gironde" width="560" height="580" loading="lazy"></div>
+      <div class="prod-img"><img src="assets/boutique/{slug}.jpg" alt="{nom} : visuels des coloris proposés" width="900" height="727" loading="lazy"></div>
       <div class="prod-body">
-        <p class="prod-tech">{tech}</p>
+        <p class="prod-tech">{univ}</p>
         <h2>{nom}</h2>
         <p>{desc}</p>
+        <ul class="prod-sw" aria-label="Coloris">{sw}</ul>
+        <dl class="prod-spec"><dt>Marquage</dt><dd>{marq}</dd><dt>Matière</dt><dd>{mat}</dd><dt>Tailles</dt><dd>{tailles}</dd></dl>
         <p class="prod-price"><span class="todo">[À COMPLÉTER : prix]</span></p>
-        <p class="prod-sizes"><b>Tailles :</b> {" · ".join(tailles)}</p>
-        <a class="btn-dark" href="mailto:secretariat@basket33.fr?subject={sujet}&amp;body={corps}">Commander par e-mail</a>
+        <a class="btn-dark" href="mailto:secretariat@basket33.fr?subject={sujet}&amp;body={corps}">Précommander par e-mail</a>
       </div>
     </article>"""
     return f"""<section class="section">
   <div class="wrap">
+    <div class="shop-intro">
+      <div><h2>Classe, sobre et tendance</h2><p>Une palette resserrée (marine, sable, bordeaux, blanc), un seul logo par pièce, petit et bien placé, des finitions brodées et des matières techniques et recyclées.</p></div>
+      <p class="shop-note">Collection 2026-2027 en cours de préparation : les prix, quantités minimales et délais seront fixés après la consultation des fournisseurs. Les précommandes servent à ajuster les quantités.</p>
+    </div>
     <div class="shop-grid">{cards}</div>
     <div class="shop-how">
-      <h2>Comment commander ?</h2>
+      <h2>Comment précommander ?</h2>
       <ol class="steps">
-        <li><b>Choisissez</b> vos articles, tailles et quantités.</li>
-        <li><b>Envoyez votre commande</b> avec le bouton « Commander par e-mail » ou directement à <a href="mailto:secretariat@basket33.fr">secretariat@basket33.fr</a>, en précisant votre nom, votre club et votre téléphone.</li>
-        <li><b>Le comité confirme</b> la disponibilité, le montant et le mode de règlement. <span class="todo">[À COMPLÉTER : modes de règlement acceptés]</span></li>
-        <li><b>Récupérez votre commande</b> <span class="todo">[À COMPLÉTER : retrait au comité, 4 allée Annie Fratellini à Villenave-d'Ornon, ou remise lors des événements]</span>.</li>
+        <li><b>Choisissez</b> vos articles, coloris, tailles et quantités.</li>
+        <li><b>Envoyez votre précommande</b> avec le bouton « Précommander par e-mail » ou directement à <a href="mailto:secretariat@basket33.fr">secretariat@basket33.fr</a>, avec votre nom, votre club et votre téléphone.</li>
+        <li><b>Le comité confirme</b> le prix, le délai et le mode de règlement. <span class="todo">[À COMPLÉTER : modes de règlement acceptés]</span></li>
+        <li><b>Récupérez votre commande</b> <span class="todo">[À COMPLÉTER : retrait au comité, 4 allée Annie Fratellini à Villenave-d'Ornon, ou au stand du comité lors des grands rendez-vous]</span>.</li>
       </ol>
       <p class="muted">Clubs : pour une commande groupée (bénévoles, arbitres, équipes), écrivez au comité pour un devis.</p>
     </div>
@@ -787,7 +816,7 @@ PAGES = [
     ("documents", "Ressources documentaires", "Tous les documents présents sur le site du comité de basket de la Gironde : règlements, tarifs, calendrier, notes, modes opératoires, formulaires.", "Ressources documentaires", "Ressources<br>documentaires", "Tous les documents présents sur le site, réunis au même endroit. Cherchez par mot-clé ou par catégorie.", docs_body),
     ("agenda", "Agenda", "Agenda du basket en Gironde : détections, 3x3 départemental, finales des Coupes 33 et calendrier général 2026-2027.", "Agenda", "Agenda", "Les prochains rendez-vous du comité et le calendrier général de la saison.", agenda_body()),
     ("galerie", "Galerie photos", "Galerie photos du Comité de basket de la Gironde : détections, 3x3, mini-basket, Coupes 33.", "Galerie photos", "Galerie photos", "Les temps forts de la saison en images.", galerie_body()),
-    ("boutique", "Boutique", "La boutique du Comité de basket de la Gironde : tee-shirt, sweat, maillot de sélection et casquette aux couleurs du comité.", "Boutique", "Boutique", "Les couleurs du basket girondin : tee-shirt, sweat, maillot de sélection et casquette.", boutique_body()),
+    ("boutique", "Boutique", "La boutique officielle du Comité de basket de la Gironde, collection 2026-2027 : survêtement, softshell, polos, tee-shirts, sweats, maillots, tenues d'arbitre et accessoires.", "Boutique", "Boutique officielle", "Collection 2026-2027 : 12 pièces aux couleurs du basket girondin, de la tenue officielle au sweat de supporter.", boutique_body()),
     ("assistant", "Une question ?", "Posez votre question sur le basket en Gironde : l'assistant cherche la réponse dans les pages et documents officiels du comité.", "Assistant", "Une question ?", "Licence, tarifs, règlements, calendrier, 3x3, formations : l'assistant cherche dans les pages et documents officiels, et donne toujours la source.", asst_body),
 ]
 
